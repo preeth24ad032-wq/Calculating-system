@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | Visvesvaraya Technological University (VTU)</title>
+  <style>
+    :root {
+      --vtu-blue: #003366;
+      --vtu-dark-blue: #002244;
+      --vtu-light-blue: #e8f1f8;
+      --vtu-gold: #e69500;
+      --vtu-gold-light: #ffdd57;
+      --border-color: #ced4da;
+      --bg-page: #f4f6f9;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --success-green: #198754;
+      --danger-red: #dc3545;
+      --warning-amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* University Header */
+    .vtu-header {
+      background-color: var(--vtu-blue);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--vtu-gold);
+    }
+
+    .header-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .vtu-logo-box {
+      width: 58px;
+      height: 58px;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .vtu-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .title-box h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .title-box p {
+      font-size: 11px;
+
+      color: #e2e8f0;
+      margin-top: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .title-box h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--vtu-gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+
+    .header-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .header-links a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+    }
+
+    /* Sub Navigation Bar */
+    .sub-bar {
+      background: #e9ecef;
+      border-bottom: 1px solid #dee2e6;
+      padding: 8px 20px;
+      font-size: 12px;
+      color: #495057;
+    }
+
+    .sub-bar-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .portal-tag {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--vtu-blue);
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      border-bottom: 2px solid var(--vtu-blue);
+      margin-bottom: 0;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #e9ecef;
+      color: #495057;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      cursor: pointer;
+      border-radius: 3px 3px 0 0;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--vtu-blue);
+      border-top: 3px solid var(--vtu-blue);
+      border-left: 1px solid var(--vtu-blue);
+      border-right: 1px solid var(--vtu-blue);
+    }
+
+    /* Card Panels */
+    .portal-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-top: none;
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--vtu-light-blue);
+      color: var(--vtu-blue);
+      padding: 10px 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--vtu-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .col-full {
+      grid-column: span 2;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-label .required {
+      color: var(--danger-red);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--vtu-blue);
+      box-shadow: 0 0 0 2px rgba(0, 51, 102, 0.15);
+    }
+
+    .form-control.mono-input {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .form-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-control {
+      padding-right: 54px;
+    }
+
+    .toggle-pwd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--vtu-blue);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .button-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #dee2e6;
+      margin-top: 18px;
+    }
+
+    .btn {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 9px 24px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease-in-out;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--vtu-blue);
+      border-color: var(--vtu-dark-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--vtu-dark-blue);
+    }
+
+    .btn-secondary {
+      background-color: var(--text-muted);
+      border-color: #5a6268;
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background-color: #545b62;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 2px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert-danger {
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+
+    .alert-success {
+      background-color: #d1e7dd;
+      border: 1px solid #badbcc;
+      color: #0f5132;
+    }
+
+    .alert-info {
+      background-color: #cce5ff;
+      border: 1px solid #b8daff;
+      color: #004085;
+    }
+
+    /* Current Session Card */
+    #user-session-card {
+      display: none;
+      margin-bottom: 20px;
+      background: #e8f4fd;
+      border: 1px solid #bce8f1;
+      padding: 14px;
+      border-radius: 2px;
+    }
+
+    .session-info-line {
+      font-size: 12.5px;
+      color: #004085;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .vtu-footer {
+      background-color: #e9ecef;
+      border-top: 1px solid #dee2e6;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #6c757d;
+      margin-top: auto;
+    }
+
+    @media (max-width: 640px) {
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tab-bar {
+        display: flex;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 11.5px;
+        text-align: center;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .col-full {
+        grid-column: span 1;
+      }
+
+      .title-box h1 {
+        font-size: 15px;
+      }
+
+      .title-box h2 {
+        font-size: 12px;
+      }
+
+      .card-body {
+        padding: 16px;
+      }
+
+      .button-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button-row > span {
+        margin-left: 0 !important;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- University Header -->
+  <header class="vtu-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="vtu-logo-box">
+          <img src="/vtu-logo.png" alt="VTU Emblem"
+            onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23003366%22 rx=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2238%22 font-family=%22serif%22 font-weight=%22bold%22 fill=%22%23e69500%22 text-anchor=%22middle%22>VTU</text></svg>';" />
+        </div>
+        <div class="title-box">
+          <h1>Visvesvaraya Technological University</h1>
+          <p>"Jnana Sangama", Belagavi - 590 018, Karnataka, India</p>
+          <h2>Student Portal Registration & Sign In</h2>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="./index.html" data-portal-link="true">STUDENT PORTAL</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub Navigation Bar -->
+  <div class="sub-bar">
+    <div class="sub-bar-container">
+      <span class="portal-tag">Candidate Profile & Authentication Service</span>
+      <span>PostgreSQL Database Connected</span>
+    </div>
+  </div>
+
+  <!-- Main Content Wrap -->
+  <main class="main-container">
+
+    <!-- Active User Session Banner (Shows when logged in) -->
+    <div id="user-session-card">
+      <div class="session-info-line">
+        <div>
+          <strong>Authenticated Session Active:</strong>
+          <span id="session-email-badge">student@university.edu</span>
+          <span id="session-usn-badge"
+            style="font-family: monospace; font-weight: bold; margin-left: 6px;">[4MW21CS045]</span>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;"
+            onclick="handleSignOut()">
+            Sign Out
+          </button>
+          <a href="http://localhost:5173/" data-portal-link="true" class="btn btn-primary"
+            style="padding: 4px 12px; font-size: 11px; text-decoration: none; margin-left: 4px;">
+            Open Student Dashboard →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-btn-register" onclick="switchTab('register')">
+        1. Register New Student
+      </button>
+      <button class="tab-btn" id="tab-btn-login" onclick="switchTab('login')">
+        2. Student Login & Confirm
+      </button>
+    </div>
+
+    <!-- Registration Card -->
+    <div id="panel-register" class="portal-card">
+      <div class="card-header">
+        <span>Student Portal Registration Form</span>
+        <span style="font-size: 11px; font-weight: normal; text-transform: none; color: #495057;">All fields marked with
+          <span style="color: var(--danger-red); font-weight: bold;">*</span> are mandatory</span>
+      </div>
+
+      <div class="card-body">
+        <!-- Status Notification Box -->
+        <div id="register-alert" class="alert"></div>
+
+        <form id="student-register-form" onsubmit="handleRegistrationSubmit(event)">
+
+          <!-- Section 1: Academic Particulars -->
+          <div class="section-title">Academic Details</div>
+          <div class="form-grid">
+
+            <!-- 1. Student Name -->
+            <div class="form-group col-full">
+              <label class="form-label" for="reg-name">
+                Student Full Name <span class="required">*</span>
+              </label>
+              <input type="text" id="reg-name" class="form-control" placeholder="ENTER FULL NAME AS IN VTU RECORDS"
+                required autocomplete="name" />
+              <div class="form-hint">Official name as registered in Visvesvaraya Technological University.</div>
+            </div>
+
+            <!-- 2. USN -->
+            <div class="form-group col-full">
+              <label class="form-label" for="reg-usn">
+                University Seat Number (USN) <span class="required">*</span>
+              </label>
+              <input type="text" id="reg-usn" class="form-control mono-input" placeholder="4MW21CS045" maxlength="12"
+                required autocomplete="off" spellcheck="false" oninput="this.value = this.value.toUpperCase();" />
+              <div class="form-hint">VTU seat number (e.g., 4MW21CS045 or 4MW22AIM01).</div>
+            </div>
+
+            <!-- 3. VTU Scheme Dropdown -->
+            <div class="form-group">
+              <label class="form-label" for="reg-scheme">
+                VTU Scheme <span class="required">*</span>
+              </label>
+              <select id="reg-scheme" class="form-control" required>
+                <option value="">-- Loading schemes from Supabase... --</option>
+              </select>
+              <div class="form-hint">Fetched dynamically from Supabase `schemes` table.</div>
+            </div>
+
+            <!-- 4. Branch Dropdown -->
+            <div class="form-group">
+              <label class="form-label" for="reg-branch">
+                Engineering Branch <span class="required">*</span>
+              </label>
+              <select id="reg-branch" class="form-control" required>
+                <option value="">-- Loading branches from Supabase... --</option>
+              </select>
+              <div class="form-hint">Fetched dynamically from Supabase `branches` table.</div>
+            </div>
+
+          </div>
+
+          <!-- Section 2: Account Credentials -->
+          <div class="section-title" style="margin-top: 20px;">Account Credentials</div>
+          <div class="form-grid">
+
+            <!-- 5. Email -->
+            <div class="form-group col-full">
+              <label class="form-label" for="reg-email">
+                Student Email Address <span class="required">*</span>
+              </label>
+              <input type="email" id="reg-email" class="form-control" placeholder="student@example.com" required
+                autocomplete="email" />
+              <div class="form-hint">A verification email will be dispatched to this address.</div>
+            </div>
+
+            <!-- 6. Password -->
+            <div class="form-group">
+              <label class="form-label" for="reg-password">
+                Password <span class="required">*</span>
+              </label>
+              <div class="password-wrap">
+                <input type="password" id="reg-password" class="form-control" placeholder="At least 6 characters"
+                  minlength="6" required autocomplete="new-password" />
+                <button type="button" class="toggle-pwd"
+                  onclick="togglePasswordVisibility('reg-password', this)">SHOW</button>
+              </div>
+              <div class="form-hint">Minimum 6 characters.</div>
+            </div>
+
+            <!-- 7. Confirm Password -->
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm-password">
+                Confirm Password <span class="required">*</span>
+              </label>
+              <div class="password-wrap">
+                <input type="password" id="reg-confirm-password" class="form-control" placeholder="Repeat your password"
+                  minlength="6" required autocomplete="new-password" />
+                <button type="button" class="toggle-pwd"
+                  onclick="togglePasswordVisibility('reg-confirm-password', this)">SHOW</button>
+              </div>
+              <div class="form-hint">Must match password above.</div>
+            </div>
+
+          </div>
+
+          <!-- Section 3: Security CAPTCHA -->
+          <div class="section-title" style="margin-top: 20px;">Security Verification</div>
+          <div class="form-group col-full" id="reg-captcha-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+              <label class="form-label" for="reg-captcha-input" style="margin-bottom: 0;">
+                Security CAPTCHA <span class="required">*</span>
+              </label>
+              <span
+                style="font-size: 10.5px; font-weight: 600; color: var(--vtu-blue); background: var(--vtu-light-blue); padding: 1px 7px; border-radius: 2px; border: 1px solid #c5d9ea;">Exact
+                Case Required</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <!-- Canvas CAPTCHA image — drawn entirely by JS, no external URL -->
+              <canvas id="reg-captcha-canvas" width="160" height="48"
+                style="border: 1px solid var(--border-color); border-radius: 2px; cursor: pointer; background: #fff; flex-shrink: 0; display: block;"
+                title="Click to refresh CAPTCHA" onclick="generateCaptcha()"></canvas>
+              <button type="button" id="btn-refresh-captcha" class="btn btn-secondary"
+                style="padding: 7px 14px; font-size: 11.5px;" onclick="generateCaptcha()">&#8635; Refresh</button>
+              <input type="text" id="reg-captcha-input" class="form-control" placeholder="Enter code above"
+                maxlength="6" autocomplete="off" spellcheck="false"
+                style="flex: 1; min-width: 130px; font-family: 'Consolas','Courier New',monospace; font-weight: 700; letter-spacing: 2px;"
+                required />
+            </div>
+            <div class="form-hint">Type the exact 6-character code shown above (case-sensitive: uppercase and lowercase
+              both matter).</div>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary" id="btn-register-submit">
+              <span>REGISTER ACCOUNT</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetRegisterForm()">
+              <span>RESET</span>
+            </button>
+            <span style="margin-left: auto; font-size: 11.5px; color: var(--text-muted);">
+              Already registered? <a href="javascript:void(0)" onclick="switchTab('login')"
+                style="color: var(--vtu-blue); font-weight: 700;">Login here</a>
+            </span>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Login & Email Confirmation Card -->
+    <div id="panel-login" class="portal-card" style="display: none;">
+      <div class="card-header">
+        <span>Student Portal Sign In & Profile Sync</span>
+        <span style="font-size: 11px; font-weight: normal; text-transform: none; color: #495057;">Sign in after email
+          confirmation</span>
+      </div>
+
+      <div class="card-body">
+        <div id="login-alert" class="alert"></div>
+
+        <form id="student-login-form" onsubmit="handleLoginSubmit(event)">
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">
+              Registered Email <span class="required">*</span>
+            </label>
+            <input type="email" id="login-email" class="form-control" placeholder="student@example.com" required
+              autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              Password <span class="required">*</span>
+            </label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter password" required
+                autocomplete="current-password" />
+              <button type="button" class="toggle-pwd"
+                onclick="togglePasswordVisibility('login-password', this)">SHOW</button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary" id="btn-login-submit">
+              <span>SIGN IN</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="switchTab('register')">
+              <span>BACK TO REGISTRATION</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- University Footer -->
+  <footer class="vtu-footer">
+    <p><strong>Visvesvaraya Technological University (VTU)</strong> · "Jnana Sangama", Belagavi - 590 018, Karnataka,
+      India.</p>
+    <p>Student Profile & Authentication System · Powered by Supabase PostgreSQL</p>
+  </footer>
+
+  <!-- Supabase JS Client v2 CDN & Client Configuration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    // =========================================================================
+    // 0. CLIENT-SIDE CANVAS CAPTCHA
+    //    - Text stored ONLY in a closure variable (_captchaAnswer)
+    //    - Never put in DOM text, attributes, localStorage, or console logs
+    //    - 6 characters: uppercase + lowercase + digits (no confusing chars)
+    // =========================================================================
+    let _captchaAnswer = '';  // single private variable; never exposed to DOM
+
+    (function initCaptcha() {
+      // Visually distinct characters (no 0/O, 1/l/I, and no identical upper/lower twins like c/C, s/S, v/V, w/W, x/X, y/Y, z/Z)
+      const CHARSET = 'ABDEFGHJLMNQRTabdefghjmnqrt23456789';
+
+      function randomChar() {
+        return CHARSET[Math.floor(Math.random() * CHARSET.length)];
+      }
+
+      function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function randomColor(minBright, maxBright) {
+        const v = () => randomInt(minBright, maxBright);
+        return `rgb(${v()},${v()},${v()})`;
+      }
+
+      window.generateCaptcha = function generateCaptcha() {
+        // Build a fresh 6-char answer
+        let answer = '';
+        for (let i = 0; i < 6; i++) answer += randomChar();
+        _captchaAnswer = answer;  // store in closure only
+
+        // Clear the user input field only — USN and session are NOT touched
+        const input = document.getElementById('reg-captcha-input');
+        if (input) input.value = '';
+
+        // Draw on the canvas
+        const canvas = document.getElementById('reg-captcha-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;   // 160
+        const H = canvas.height;  // 48
+
+        // 1. Background gradient
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#eef3f8');
+        grad.addColorStop(1, '#dce8f4');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Noise dots
+        for (let d = 0; d < 60; d++) {
+          ctx.beginPath();
+          ctx.arc(randomInt(0, W), randomInt(0, H), randomInt(1, 2), 0, Math.PI * 2);
+          ctx.fillStyle = randomColor(100, 200);
+          ctx.fill();
+        }
+
+        // 3. Noise lines
+        for (let n = 0; n < 5; n++) {
+          ctx.beginPath();
+          ctx.moveTo(randomInt(0, W), randomInt(0, H));
+          ctx.lineTo(randomInt(0, W), randomInt(0, H));
+          ctx.strokeStyle = randomColor(130, 220);
+          ctx.lineWidth = randomInt(1, 2);
+          ctx.stroke();
+        }
+
+        // 4. Draw each character with individual rotation and colour
+        const charW = W / 6;
+        for (let i = 0; i < 6; i++) {
+          const char = answer[i];
+          ctx.save();
+          const x = charW * i + charW / 2;
+          const y = H / 2;
+          ctx.translate(x, y);
+          ctx.rotate(((Math.random() - 0.5) * Math.PI) / 9);  // ±10° for crisp readability
+          ctx.font = `bold ${randomInt(20, 24)}px 'Consolas','Courier New',monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          // Dark stroke for readability
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.strokeText(char, 0, 0);
+          ctx.fillStyle = randomColor(0, 90);
+          ctx.fillText(char, 0, 0);
+          ctx.restore();
+        }
+      };
+
+      // Auto-generate on DOMContentLoaded (runs after DOM is ready)
+      window.addEventListener('DOMContentLoaded', function () {
+        window.generateCaptcha();
+      });
+    })();
+
+    // Expose CAPTCHA validator (called by handleRegistrationSubmit before Supabase)
+    function validateCaptchaInput() {
+      const entered = (document.getElementById('reg-captcha-input').value || '').trim();
+      return entered === _captchaAnswer;  // case-sensitive exact match
+    }
+
+    // Tab switching
+    function switchTab(tab) {
+      const regTab = document.getElementById('tab-btn-register');
+      const loginTab = document.getElementById('tab-btn-login');
+      const regPanel = document.getElementById('panel-register');
+      const loginPanel = document.getElementById('panel-login');
+
+      if (tab === 'register') {
+        regTab.classList.add('active');
+        loginTab.classList.remove('active');
+        regPanel.style.display = 'block';
+        loginPanel.style.display = 'none';
+      } else {
+        loginTab.classList.add('active');
+        regTab.classList.remove('active');
+        loginPanel.style.display = 'block';
+        regPanel.style.display = 'none';
+      }
+    }
+
+    // Password visibility toggle
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'HIDE';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'SHOW';
+      }
+    }
+
+    // Alerts
+    function showAlert(elementId, message, type = 'danger') {
+      const alertBox = document.getElementById(elementId);
+      alertBox.className = `alert alert-${type}`;
+      alertBox.innerHTML = message;
+      alertBox.style.display = 'block';
+    }
+
+    function hideAlert(elementId) {
+      const alertBox = document.getElementById(elementId);
+      alertBox.style.display = 'none';
+      alertBox.innerHTML = '';
+    }
+
+    // Reset Form
+    function resetRegisterForm() {
+      document.getElementById('student-register-form').reset();
+      hideAlert('register-alert');
+      // Regenerate a fresh CAPTCHA and clear input (USN and session not affected here
+      // because form.reset() clears all fields — standard Reset behaviour)
+      generateCaptcha();
+    }
+
+    // =========================================================================
+    // 1. DYNAMIC DROPDOWN LOADER: SCHEMES & BRANCHES FROM SUPABASE
+    // =========================================================================
+    async function loadSchemesAndBranches() {
+      const schemeSelect = document.getElementById('reg-scheme');
+      const branchSelect = document.getElementById('reg-branch');
+
+      if (!window.supabaseClient) {
+        console.warn('[Register] Supabase client not initialized.');
+        schemeSelect.innerHTML = '<option value="">-- Supabase client not initialized --</option>';
+        branchSelect.innerHTML = '<option value="">-- Supabase client not initialized --</option>';
+        return;
+      }
+
+      // 1. Fetch Schemes from Supabase
+      try {
+        const { data: schemes, error: schemeErr } = await window.supabaseClient
+          .from('schemes')
+          .select('id, scheme_name, scheme_year')
+          .order('scheme_year', { ascending: false });
+
+        if (schemeErr) {
+          console.warn('[Register] Error fetching schemes:', schemeErr.message);
+          schemeSelect.innerHTML = '<option value="">-- Error loading schemes from database --</option>';
+        } else if (schemes && schemes.length > 0) {
+          schemeSelect.innerHTML = '<option value="">-- SELECT VTU SCHEME --</option>';
+          schemes.forEach((s) => {
+            const opt = document.createElement('option');
+            // Requirement 2: Ensure scheme_id receives the actual UUID from schemes table, not year
+            opt.value = s.id;
+            opt.textContent = `${s.scheme_name} (${s.scheme_year})`;
+            schemeSelect.appendChild(opt);
+          });
+        } else {
+          // 0 rows returned (e.g. table empty or RLS policy restricts anon select)
+          console.warn('[Register] "schemes" table returned 0 rows from Supabase.');
+          schemeSelect.innerHTML = '<option value="">-- No schemes loaded (Check Supabase RLS / table data) --</option>';
+        }
+      } catch (err) {
+        console.error('[Register] Schemes query exception:', err);
+        schemeSelect.innerHTML = '<option value="">-- Exception loading schemes --</option>';
+      }
+
+      // 2. Fetch Branches from Supabase
+      try {
+        const { data: branches, error: branchErr } = await window.supabaseClient
+          .from('branches')
+          .select('id, branch_code, branch_name')
+          .order('branch_name', { ascending: true });
+
+        if (branchErr) {
+          console.warn('[Register] Error fetching branches:', branchErr.message);
+          branchSelect.innerHTML = '<option value="">-- Error loading branches from database --</option>';
+        } else if (branches && branches.length > 0) {
+          branchSelect.innerHTML = '<option value="">-- SELECT ENGINEERING BRANCH --</option>';
+          branches.forEach((b) => {
+            const opt = document.createElement('option');
+            // Requirement 3: Ensure branch_id receives actual UUID from branches table, not code like CS
+            opt.value = b.id;
+            opt.textContent = `[${b.branch_code}] ${b.branch_name}`;
+            branchSelect.appendChild(opt);
+          });
+        } else {
+          console.warn('[Register] "branches" table returned 0 rows from Supabase.');
+          branchSelect.innerHTML = '<option value="">-- No branches loaded (Check Supabase RLS / table data) --</option>';
+        }
+      } catch (err) {
+        console.error('[Register] Branches query exception:', err);
+        branchSelect.innerHTML = '<option value="">-- Exception loading branches --</option>';
+      }
+    }
+
+    // =========================================================================
+    // 2. REGISTRATION SUBMIT HANDLER (SUPABASE AUTH)
+    // =========================================================================
+    async function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      hideAlert('register-alert');
+
+      const name = document.getElementById('reg-name').value.trim();
+      const usn = document.getElementById('reg-usn').value.trim().toUpperCase();
+      const schemeId = document.getElementById('reg-scheme').value;
+      const branchId = document.getElementById('reg-branch').value;
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+      // Validations
+      if (!name || !usn || !email || !password || !confirmPassword || !schemeId || !branchId) {
+        showAlert('register-alert', 'Please complete all required fields.', 'danger');
+        return;
+      }
+
+      // VTU USN format validation
+      const usnPattern = /^[1-4][A-Z]{2}[0-9]{2}[A-Z]{2,4}[0-9]{2,3}$/i;
+      if (!usnPattern.test(usn)) {
+        showAlert('register-alert', 'Invalid VTU USN format. Example: <strong>4MW21CS045</strong> or <strong>4MW22AIM01</strong>.', 'danger');
+        document.getElementById('reg-usn').focus();
+        return;
+      }
+
+      // Password matching
+      if (password !== confirmPassword) {
+        showAlert('register-alert', 'Passwords do not match. Please re-enter both password fields.', 'danger');
+        document.getElementById('reg-confirm-password').focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        showAlert('register-alert', 'Password must be at least 6 characters long.', 'danger');
+        return;
+      }
+
+      // ---- CAPTCHA CHECK (must pass before any Supabase call) ----
+      const captchaEntered = (document.getElementById('reg-captcha-input').value || '').trim();
+      if (!captchaEntered) {
+        showAlert('register-alert', 'Please enter the Security CAPTCHA code shown in the image.', 'danger');
+        document.getElementById('reg-captcha-input').focus();
+        return;
+      }
+      if (!validateCaptchaInput()) {
+        // Wrong CAPTCHA: regenerate image, clear input, show error — do NOT send to Supabase
+        generateCaptcha();
+        showAlert('register-alert', 'Incorrect CAPTCHA code. A new code has been generated — please try again.', 'danger');
+        document.getElementById('reg-captcha-input').focus();
+        return;
+      }
+      // CAPTCHA passed — proceed to Supabase Auth
+
+      const submitBtn = document.getElementById('btn-register-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'REGISTERING IN AUTH...';
+
+      try {
+        // Delegate to single signUpStudent() service from supabase.js (no duplicate registration functions)
+        // Passes emailRedirectTo: 'http://localhost:5173/' and metadata
+        const { data, error, needsEmailConfirmation } = await window.signUpStudent({
+          email,
+          password,
+          studentName: name,
+          usn,
+          schemeId,
+          branchId
+        });
+
+        if (error) {
+          showAlert('register-alert', `<strong>Registration Error:</strong> ${error.message}`, 'danger');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'REGISTER ACCOUNT';
+          return;
+        }
+
+        // Check if session was immediately established (auto-confirmed)
+        if (data && data.session && data.user) {
+          const portalUrl = getStudentPortalUrl();
+          showAlert(
+            'register-alert',
+            `<strong>Registration & Verification Successful!</strong> Welcome ${name} (${usn}). Redirecting to your Student Dashboard... <a href="${portalUrl}" style="font-weight: bold; text-decoration: underline; color: #0f5132;">Open Student Dashboard →</a>`,
+            'success'
+          );
+          setTimeout(() => { window.location.href = portalUrl; }, 800);
+        } else {
+          // Email confirmation is required by Supabase: confirmation link redirects to http://localhost:5173/
+          const portalUrl = getStudentPortalUrl();
+          showAlert(
+            'register-alert',
+            `<strong>Verification Email Sent!</strong> A confirmation email has been dispatched to <strong>${email}</strong>.<br />` +
+            `Please click the link in your email to confirm your account. It will redirect you directly to <strong>${portalUrl}</strong> where your Student Dashboard will open.<br />` +
+            `<div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">` +
+            `<a href="${portalUrl}" style="font-weight: bold; text-decoration: underline; color: #004085;">Open Student Dashboard →</a>` +
+            `<a href="javascript:void(0)" onclick="switchTab('login')" style="font-weight: bold; text-decoration: underline; color: #495057;">Or Sign In here manually</a>` +
+            `</div>`,
+            'info'
+          );
+          // Pre-fill email in login form
+          document.getElementById('login-email').value = email;
+        }
+
+      } catch (err) {
+        console.error('[Register] Unexpected exception:', err);
+        showAlert('register-alert', `Unexpected error during registration: ${err.message}`, 'danger');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'REGISTER ACCOUNT';
+        // Always generate a fresh CAPTCHA after every submit attempt
+        generateCaptcha();
+      }
+    }
+
+    // =========================================================================
+    // 3. LOGIN & POST-CONFIRMATION PROFILE CREATION
+    // =========================================================================
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideAlert('login-alert');
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      if (!email || !password) {
+        showAlert('login-alert', 'Please enter your email and password.', 'danger');
+        return;
+      }
+
+      if (!window.supabaseClient) {
+        showAlert('login-alert', 'Authentication service is not initialized. Please refresh the page and check your connection.', 'danger');
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-login-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>AUTHENTICATING...</span>';
+
+      try {
+        const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) {
+          const msg = /email not confirmed/i.test(error.message)
+            ? 'Your email is not confirmed yet. Please click the verification link sent to your inbox before signing in.'
+            : error.message;
+          showAlert('login-alert', `<strong>Sign In Error:</strong> ${msg}`, 'danger');
+          return;
+        }
+
+        if (data && data.user) {
+          // User is authenticated! Create/ensure profile in students table, then redirect immediately to Student Dashboard
+          const profile = await createStudentProfile(data.user);
+          showAlert(
+            'login-alert',
+            `<strong>Signed In Successfully!</strong> Welcome <strong>${profile?.student_name || data.user.email}</strong>. Redirecting to your Student Dashboard...`,
+            'success'
+          );
+          updateSessionBanner(data.user, profile);
+          window.location.href = getStudentPortalUrl();
+        }
+
+      } catch (err) {
+        console.error('[Login] Exception:', err);
+        showAlert('login-alert', `Unexpected error during sign in: ${err.message}`, 'danger');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>SIGN IN</span>';
+      }
+    }
+
+    // =========================================================================
+    // 4. STUDENT PROFILE CREATOR (Delegates to supabase.js - No Duplicate Functions)
+    // =========================================================================
+    async function createStudentProfile(user, fallbackData = {}) {
+      if (typeof window.createOrUpdateStudentProfile === 'function') {
+        return await window.createOrUpdateStudentProfile(user, fallbackData);
+      }
+      console.warn('[Register] window.createOrUpdateStudentProfile not available');
+      return null;
+    }
+
+    // =========================================================================
+    // 5. SESSION MONITOR & AUTH STATE LISTENER
+    // =========================================================================
+    function updateSessionBanner(user, profile) {
+      if (!user) {
+        document.getElementById('user-session-card').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('user-session-card').style.display = 'block';
+      document.getElementById('session-email-badge').textContent = user.email;
+      const usnDisplay = profile?.usn || user.user_metadata?.usn;
+      document.getElementById('session-usn-badge').textContent = usnDisplay ? `[${usnDisplay}]` : '';
+    }
+
+    function getStudentPortalUrl() {
+      const { protocol, origin } = window.location;
+      if (protocol !== 'file:' && origin && origin !== 'null') {
+        return `${origin}/`;
+      }
+      return 'http://localhost:5173/';
+    }
+
+    async function handleSignOut() {
+      if (window.supabaseClient) {
+        await window.supabaseClient.auth.signOut();
+        document.getElementById('user-session-card').style.display = 'none';
+        showAlert('register-alert', 'You have been signed out.', 'info');
+      }
+    }
+
+    // Check existing session and handle tab parameter on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Ensure Student Portal links always resolve to the local dev server instead of file:///C:/
+      const portalUrl = getStudentPortalUrl();
+      document.querySelectorAll('a[data-portal-link="true"]').forEach((link) => {
+        link.href = portalUrl;
+      });
+      // 0. Check URL query parameters or hash to switch to login tab if requested
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('tab') === 'login' || window.location.hash === '#login') {
+        switchTab('login');
+      }
+
+      // 1. Populate dropdowns from Supabase
+      await loadSchemesAndBranches();
+
+      // 2. Check auth session (e.g. from confirmation link redirect)
+      if (window.supabaseClient) {
+        try {
+          const { data: { session } } = await window.supabaseClient.auth.getSession();
+          if (session && session.user) {
+            console.log('[Auth] Detected active session for user:', session.user.id);
+            const profile = await createStudentProfile(session.user);
+            updateSessionBanner(session.user, profile);
+          }
+
+          // Listen for auth state changes (e.g., email confirmation callback)
+          window.supabaseClient.auth.onAuthStateChange(async (event, currentSession) => {
+            console.log('[Auth] Auth state changed:', event);
+            if (event === 'SIGNED_IN' && currentSession?.user) {
+              const profile = await createStudentProfile(currentSession.user);
+              updateSessionBanner(currentSession.user, profile);
+            } else if (event === 'SIGNED_OUT') {
+              updateSessionBanner(null, null);
+            }
+          });
+        } catch (err) {
+          console.warn('[Auth] Session check warning:', err);
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
