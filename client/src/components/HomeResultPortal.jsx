@@ -606,22 +606,36 @@ const handleSaveToAccount = async () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#dee2e6]">
-                  {(displayedSem.subjects || []).map((sub, idx) => {
-                    const isPass = sub.grade !== 'F' && Number(sub.gradePoints) > 0;
-                    return (
-                      <tr key={`${sub.code}-${idx}`} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#f8f9fa]'}>
-                        <td className="py-2 px-3 font-mono font-bold text-[#003366]">{sub.code}</td>
-                        <td className="py-2 px-3">{sub.name}</td>
-                        <td className="py-2 px-2 text-center font-mono">{sub.credits}</td>
-                        <td className="py-2 px-2 text-center font-mono font-bold">{sub.totalMarks}</td>
-                        <td className="py-2 px-2 text-center font-bold">{sub.grade}</td>
-                        <td className="py-2 px-2 text-center font-mono">{sub.gradePoints}</td>
-                        <td className={`py-2 px-3 text-center font-bold ${isPass ? 'text-[#198754]' : 'text-[#dc3545]'}`}>
-                          {sub.result || (isPass ? 'P' : 'F')}
-                        </td>
-                      </tr>
-                    );
-                  })}
+                 {(fetchedResult?.semesters || []).map((semester, semesterIndex) => (
+  <React.Fragment key={semester.semester || semesterIndex}>
+    <tr className="bg-blue-100">
+      <td colSpan="7" className="py-2 px-3 font-bold text-[#003366]">
+        Semester {semester.semester}
+      </td>
+    </tr>
+
+    {(semester.subjects || []).map((sub, idx) => {
+      const isPass = sub.grade !== 'F' && Number(sub.gradePoints) > 0;
+
+      return (
+        <tr
+          key={`${semester.semester}-${sub.code}-${idx}`}
+          className={idx % 2 === 0 ? 'bg-white' : 'bg-[#f8f9fa]'}
+        >
+          <td className="py-2 px-3 font-mono font-bold text-[#003366]">{sub.code}</td>
+          <td className="py-2 px-3">{sub.name}</td>
+          <td className="py-2 px-2 text-center font-mono">{sub.credits}</td>
+          <td className="py-2 px-2 text-center font-mono font-bold">{sub.totalMarks}</td>
+          <td className="py-2 px-2 text-center font-bold">{sub.grade}</td>
+          <td className="py-2 px-2 text-center font-mono">{sub.gradePoints}</td>
+          <td className={`py-2 px-3 text-center font-bold ${isPass ? 'text-[#198754]' : 'text-[#dc3545]'}`}>
+            {sub.result || (isPass ? 'P' : 'F')}
+          </td>
+        </tr>
+      );
+    })}
+  </React.Fragment>
+))} 
                 </tbody>
               </table>
             </div>
