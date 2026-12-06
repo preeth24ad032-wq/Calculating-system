@@ -338,6 +338,22 @@ const handleSaveToAccount = async () => {
 
         <div className="p-5 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
+           {isMultiFetching && (
+  <div className="mb-4 rounded-lg bg-blue-50 p-3 text-sm text-blue-800">
+    <p className="font-semibold">
+      Checking Examination Sessions
+    </p>
+    <p>
+      Successfully checked: {checkedSessions.length}
+    </p>
+    <p>
+      Skipped: {skippedSessions.length}
+    </p>
+    <p>
+      Total sessions: {sessions.length}
+    </p>
+  </div>
+)} 
             {/* Field 1: Examination Session */}
             <div>
               <label
