@@ -32,6 +32,13 @@ export default function HomeResultPortal({
 
   const captchaReqRef = useRef(0);
 
+const [sessionQueue, setSessionQueue] = useState([]);
+const [sessionIndex, setSessionIndex] = useState(0);
+const [sessionResults, setSessionResults] = useState([]);
+const [isMultiFetching, setIsMultiFetching] = useState(false);
+const [checkedSessions, setCheckedSessions] = useState([]);
+const [skippedSessions, setSkippedSessions] = useState([]);
+
   const fetchCaptcha = async (selectedSession) => {
     if (!selectedSession) return;
     const reqId = ++captchaReqRef.current;
