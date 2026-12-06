@@ -666,6 +666,13 @@ const handleSaveToAccount = async () => {
                 {backlogSubjects.map((b) => `${b.code} (${b.name})`).join(', ')}
               </div>
             )}
+
+            {backlogSubjects.length > 0 && (
+              <div className="p-3 bg-[#f8d7da] border border-[#f5c6cb] text-[#721c24] rounded-[2px] text-xs">
+                <strong>Backlog Subjects:</strong>{' '}
+                {backlogSubjects.map((b) => `${b.code} (${b.name})`).join(', ')}
+              </div>
+            )}
           </div>
         </div>
       )}
