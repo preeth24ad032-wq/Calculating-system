@@ -111,8 +111,7 @@ const [skippedSessions, setSkippedSessions] = useState([]);
       fetchCaptcha(sessionCode);
     }
   };
-
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
 
   if (submitting) return;
@@ -205,6 +204,7 @@ const [skippedSessions, setSkippedSessions] = useState([]);
     setSubmitting(false);
   }
 };
+  
 const handleSaveToAccount = async () => {
     if (!fetchedResult) return;
     if (!currentUser) {
