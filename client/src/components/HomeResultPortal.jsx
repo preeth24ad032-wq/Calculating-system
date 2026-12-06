@@ -204,7 +204,39 @@ const handleSubmit = async (e) => {
     setSubmitting(false);
   }
 };
-  
+const handleSkipSession = async () => {
+  if (submitting || !isMultiFetching) return;
+
+  const queue = sessionQueue.length > 0
+    ? sessionQueue
+    : sessions.map((s) => s.code);
+
+  const remainingSessions = queue.filter(
+    (code) => code !== sessionCode
+  );
+
+  setSkippedSessions((previous) =>
+    previous.includes(sessionCode)
+      ? previous
+      : [...previous, sessionCode]
+  );
+
+  if (remainingSessions.length > 0) {
+    const nextSession = remainingSessions[0];
+
+    setSessionQueue(remainingSessions);
+    setSessionIndex(checkedSessions.length + skippedSessions.length + 1);
+    setSessionCode(nextSession);
+    setCaptchaCode('');
+    setError(`Skipped ${sessionCode}. Now solve the CAPTCHA for ${nextSession}.`);
+
+    await fetchCaptcha(nextSession);
+  } else {
+    setSessionQueue([]);
+    setIsMultiFetching(false);
+    setError('All examination sessions have been checked or skipped. No more sessions remain.');
+  }
+};  
 const handleSaveToAccount = async () => {
     if (!fetchedResult) return;
     if (!currentUser) {
