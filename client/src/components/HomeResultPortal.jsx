@@ -113,71 +113,99 @@ const [skippedSessions, setSkippedSessions] = useState([]);
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (submitting) return;
-    setError(null);
-    setSaveMessage(null);
+  e.preventDefault();
 
-    if (!sessionCode) {
-      setError('Please select an Examination Session.');
-      return;
+  if (submitting) return;
+
+  setError(null);
+  setSaveMessage(null);
+
+  const cleanUsn = usn.trim().toUpperCase();
+
+  if (!cleanUsn) {
+    setError('Please enter your USN.');
+    return;
+  }
+
+  if (!/^[1-4][A-Z]{2}[0-9]{2}[A-Z]{2,4}[0-9]{2,3}$/i.test(cleanUsn)) {
+    setError('Invalid VTU USN format.');
+    return;
+  }
+
+  if (!captchaCode.trim()) {
+    setError('Please enter the CAPTCHA code.');
+    return;
+  }
+
+  if (!captchaData?.captchaId || captchaData.sessionCode !== sessionCode) {
+    setError('CAPTCHA expired. Please refresh and try again.');
+    await fetchCaptcha(sessionCode);
+    return;
+  }
+
+  const queue = sessions.map((s) => s.code);
+
+  setSessionQueue(queue);
+  setSessionIndex(0);
+  setSessionResults([]);
+  setCheckedSessions([]);
+  setSkippedSessions([]);
+  setIsMultiFetching(true);
+  setSubmitting(true);
+
+  try {
+    const response = await fetch('/api/vtu/scrape', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        usn: cleanUsn,
+        captchacode: captchaCode.trim(),
+        captchaId: captchaData.captchaId,
+        token: captchaData.token || '',
+        cookie: captchaData.cookie || '',
+        sessionCode
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Unable to fetch result.');
     }
 
-    const cleanUsn = usn.trim().toUpperCase();
-    if (!cleanUsn) {
-      setError('Please enter your University Seat Number (USN).');
-      return;
+    const firstResult = result.data;
+
+    setSessionResults([firstResult]);
+    setCheckedSessions([sessionCode]);
+    setFetchedResult(firstResult);
+    onResultFetched?.(firstResult);
+
+    const remainingSessions = queue.filter(
+      (code) => code !== sessionCode
+    );
+
+    if (remainingSessions.length > 0) {
+      setSessionQueue(remainingSessions);
+      setSessionIndex(1);
+      setSessionCode(remainingSessions[0]);
+
+      setError(
+        `Session 1 completed. Please solve the CAPTCHA for ${remainingSessions[0]}.`
+      );
+
+      await fetchCaptcha(remainingSessions[0]);
+    } else {
+      setIsMultiFetching(false);
+      setError(null);
     }
-    if (!/^[1-4][A-Z]{2}[0-9]{2}[A-Z]{2,4}[0-9]{2,3}$/i.test(cleanUsn)) {
-      setError('Invalid VTU USN format. Expected format: e.g., 4MW21CS045 or 4MW22AIM01.');
-      return;
-    }
-
-    const cleanCaptcha = captchaCode.trim();
-    if (!cleanCaptcha) {
-      setError('Please enter the Security CAPTCHA code shown in the image.');
-      return;
-    }
-
-    if (!captchaData || !captchaData.captchaId || captchaData.sessionCode !== sessionCode) {
-      setError('CAPTCHA session is missing or expired. Please click Refresh CAPTCHA and enter the new code.');
-      fetchCaptcha(sessionCode);
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const response = await fetch('/api/vtu/scrape', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          usn: cleanUsn,
-          captchacode: cleanCaptcha,
-          captchaId: captchaData.captchaId,
-          token: captchaData.token || '',
-          cookie: captchaData.cookie || '',
-          sessionCode
-        })
-      });
-
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        const msg = result.error || result.message || 'Result could not be retrieved from VTU portal.';
-        await fetchCaptcha(sessionCode);
-        throw new Error(msg);
-      }
-
-      setFetchedResult(result.data);
-      onResultFetched?.(result.data);
-      await fetchCaptcha(sessionCode);
-    } catch (err) {
-      setError(err.message || 'VTU portal is currently unavailable.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleSaveToAccount = async () => {
+  } catch (err) {
+    setError(err.message || 'VTU result fetching failed.');
+    await fetchCaptcha(sessionCode);
+  } finally {
+    setSubmitting(false);
+  }
+};
+const handleSaveToAccount = async () => {
     if (!fetchedResult) return;
     if (!currentUser) {
       onNavigatePage?.('login');
