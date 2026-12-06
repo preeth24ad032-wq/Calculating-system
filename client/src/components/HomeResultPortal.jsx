@@ -449,6 +449,16 @@ const handleSaveToAccount = async () => {
             <div className="flex items-center gap-3 pt-2 border-t border-[#dee2e6]">
               <button
                 type="submit"
+                {isMultiFetching && (
+  <button
+    type="button"
+    onClick={handleSkipSession}
+    disabled={submitting}
+    className="rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white hover:bg-orange-600 disabled:opacity-50"
+  >
+    Skip This Session →
+  </button>
+)}
                 disabled={submitting || loadingSessions}
                 className="vtu-btn-primary flex-1"
               >
