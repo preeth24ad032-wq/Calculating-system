@@ -3,6 +3,8 @@ import {
   LayoutDashboard,
   Globe2,
   User,
+  Bell,
+  BookOpen
   FileSpreadsheet,
   TrendingUp,
   Award,
