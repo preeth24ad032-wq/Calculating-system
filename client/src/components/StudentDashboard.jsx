@@ -31,6 +31,8 @@ const SIDEBAR_ITEMS = [
   { id: 'cgpa', label: 'CGPA Analysis', icon: Award },
   { id: 'backlogs', label: 'Backlog Details', icon: AlertTriangle },
   { id: 'reports', label: 'Download Reports', icon: Download }
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'studyspace', label: 'Study Space', icon: BookOpen }
 ];
 
 export default function StudentDashboard({
