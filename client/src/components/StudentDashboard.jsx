@@ -517,6 +517,9 @@ export default function StudentDashboard({
               </div>
             </div>
           ) : (
+      ) : sidebarSection === 'studyspace' ? (
+    <StudySpace />
+) : (
             /* Default Dashboard Overview */
             <>
               {/* 4 Academic Summary Cards */}
