@@ -518,7 +518,9 @@ export default function StudentDashboard({
               </div>
             </div>
           ) : (
-      ) : sidebarSection === 'studyspace' ? (
+     ) : sidebarSection === 'notifications' ? (
+    <Notifications />
+) : sidebarSection === 'studyspace' ? (
     <StudySpace />
 ) : (
             /* Default Dashboard Overview */
