@@ -20,6 +20,7 @@ import {
 import SgpaTrendChart from './SgpaTrendChart';
 import StudentProfileView from './StudentProfileView';
 import HomeResultPortal from './HomeResultPortal';
+import StudySpace from './StudySpace';
 import { exportGradeCardPDF } from '../utils/pdfExport';
 
 const SIDEBAR_ITEMS = [
